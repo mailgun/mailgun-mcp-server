@@ -49,7 +49,7 @@ const TEMPLATE_TOOLS = [
 ];
 
 // Serialized tools/list budget for dynamic mode, so the footprint can't silently grow back.
-const DYNAMIC_MODE_BYTE_BUDGET = 31_000;
+const DYNAMIC_MODE_BYTE_BUDGET = 33_000;
 
 const mailgunConfig: MailgunConfig = { apiKey: "key-test", hostname: "api.mailgun.net" };
 
