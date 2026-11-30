@@ -63,6 +63,10 @@
   `/limits/tag`). Use `POST /v1/analytics/metrics` in place of the Stats API reads.
 - A test now fails if any exposed endpoint is marked `deprecated: true` in the spec.
 
+### Fixed
+
+- Analytics tools' `filter` input is now typed (OpenAPI `allOf` support).
+
 ## 2.3.1
 ### Dependencies
 - **Address vulenrabilities in dependencies.** Ran `npm audit fix --force`

@@ -23,7 +23,13 @@ export function openapiToZod(
 ): z.ZodTypeAny {
   if (!schema) return z.any();
   if (schema.$ref) return resolveSchemaRef(schema.$ref, fullSpec);
-  if (schema.allOf) return convertObjectSchema(mergeAllOf(schema, fullSpec), fullSpec);
+  if (schema.allOf) {
+    // An allOf that adds no properties (e.g. a wrapped string enum) keeps the regular conversion.
+    const merged = mergeAllOf(schema, fullSpec);
+    if (Object.keys(merged.properties ?? {}).length > 0) {
+      return convertObjectSchema(merged, fullSpec);
+    }
+  }
 
   switch (schema.type) {
     case "string":

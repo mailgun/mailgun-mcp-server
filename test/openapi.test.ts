@@ -211,6 +211,19 @@ describe("openapiToZod()", () => {
     );
   });
 
+  test("keeps the regular conversion when allOf adds no properties", () => {
+    const fullSpec: OpenApiSpec = {
+      components: {
+        schemas: { Resolution: { type: "string", enum: ["day", "hour"] } },
+      },
+    };
+    const result = openapiToZod(
+      { type: "string", allOf: [{ $ref: "#/components/schemas/Resolution" }] },
+      fullSpec,
+    );
+    expect(result.safeParse("day").success).toBe(true);
+  });
+
   test("converts oneOf schema", () => {
     const result = openapiToZod(
       {
