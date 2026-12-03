@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { EventEmitter } from "node:events";
+import type { OutgoingHttpHeaders } from "node:http";
 import type { RequestOptions } from "node:https";
 import { MailgunApiError, makeMailgunRequest } from "../src/api.js";
 import type { MailgunConfig } from "../src/config.js";
@@ -48,6 +49,9 @@ vi.mock("node:https", () => ({
     },
   },
 }));
+
+const sentHeaders = (): OutgoingHttpHeaders | undefined =>
+  hoisted.lastOptions?.headers as OutgoingHttpHeaders | undefined;
 
 function respond(statusCode: number, body: unknown): void {
   const res = new EventEmitter() as EventEmitter & { statusCode: number };
@@ -124,7 +128,7 @@ describe("makeMailgunRequest", () => {
     const promise = makeMailgunRequest(usConfig, "GET", "/v3/domains");
     respond(200, { ok: true });
     await expect(promise).resolves.toEqual({ ok: true });
-    expect(hoisted.lastOptions?.headers?.["User-Agent"]).toBe(USER_AGENT);
+    expect(sentHeaders()?.["User-Agent"]).toBe(USER_AGENT);
   });
 
   test.each([usConfig, euConfig])(
@@ -135,7 +139,7 @@ describe("makeMailgunRequest", () => {
       await promise;
       const basic = Buffer.from(`api:${config.apiKey}`).toString("base64");
       expect(hoisted.lastOptions?.hostname).toBe(config.hostname);
-      expect(hoisted.lastOptions?.headers?.["Authorization"]).toBe(`Basic ${basic}`);
+      expect(sentHeaders()?.["Authorization"]).toBe(`Basic ${basic}`);
     },
   );
 });
