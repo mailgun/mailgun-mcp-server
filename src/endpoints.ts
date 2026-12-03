@@ -95,26 +95,11 @@ export const endpointGroups: Readonly<Record<ToolsetId, readonly EndpointEntry[]
   ],
 
   "send.message_tags": [
-    "GET /v3/{domain}/tags",
-    "GET /v3/{domain}/tag",
-    "GET /v3/{domain}/tag/stats/aggregates",
-    "GET /v3/{domain}/tag/stats",
-    "GET /v3/domains/{domain}/tag/devices",
-    "GET /v3/domains/{domain}/tag/providers",
-    "GET /v3/domains/{domain}/tag/countries",
-    "GET /v3/domains/{domain}/limits/tag",
+    { endpoint: "POST /v1/analytics/tags", readOnly: true },
+    "GET /v1/analytics/tags/limits",
   ],
 
   "send.analytics": [
-    // Stats & Aggregates
-    "GET /v3/stats/total",
-    "GET /v3/{domain}/stats/total",
-    "GET /v3/stats/total/domains",
-    "GET /v3/stats/filter",
-    "GET /v3/{domain}/aggregates/providers",
-    "GET /v3/{domain}/aggregates/devices",
-    "GET /v3/{domain}/aggregates/countries",
-
     // Analytics
     { endpoint: "POST /v1/analytics/metrics", core: true, readOnly: true },
     { endpoint: "POST /v1/analytics/usage/metrics", readOnly: true },
@@ -184,9 +169,53 @@ export const endpointGroups: Readonly<Record<ToolsetId, readonly EndpointEntry[]
   ],
 
   inspect: [
+    // Email Preview (Inspect); retain V1 aggregate results for compatibility.
     {
       endpoint: "GET /v1/preview/tests/{test_id}/results",
       toolName: "get_preview_result",
+      tags: ["inspect"],
+    },
+    // Creation is intentionally not a primitive; it is exposed only via run_email_preview_qa.
+    {
+      endpoint: "GET /v2/preview/tests",
+      toolName: "list_preview_tests",
+      tags: ["inspect"],
+    },
+    {
+      endpoint: "GET /v2/preview/tests/{test_id}",
+      toolName: "get_preview_test_status",
+      tags: ["inspect"],
+    },
+    {
+      endpoint: "GET /v2/preview/tests/{test_id}/results/{client_id}",
+      toolName: "get_preview_client_result",
+      tags: ["inspect"],
+    },
+    // Client catalog is V1 (no V2 catalog).
+    {
+      endpoint: "GET /v1/preview/tests/clients",
+      toolName: "list_preview_clients",
+      tags: ["inspect"],
+    },
+    // Structured-check detail results; large payloads that may contain email content.
+    {
+      endpoint: "GET /v1/inspect/links/{id}",
+      toolName: "get_link_validation_result",
+      tags: ["inspect"],
+    },
+    {
+      endpoint: "GET /v1/inspect/images/{id}",
+      toolName: "get_image_validation_result",
+      tags: ["inspect"],
+    },
+    {
+      endpoint: "GET /v1/inspect/accessibility/{id}",
+      toolName: "get_accessibility_result",
+      tags: ["inspect"],
+    },
+    {
+      endpoint: "GET /v1/inspect/analyze/{result_id}",
+      toolName: "get_code_analysis_result",
       tags: ["inspect"],
     },
   ],

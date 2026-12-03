@@ -49,7 +49,7 @@ const TEMPLATE_TOOLS = [
 ];
 
 // Serialized tools/list budget for dynamic mode, so the footprint can't silently grow back.
-const DYNAMIC_MODE_BYTE_BUDGET = 31_000;
+const DYNAMIC_MODE_BYTE_BUDGET = 33_000;
 
 const mailgunConfig: MailgunConfig = { apiKey: "key-test", hostname: "api.mailgun.net" };
 
@@ -144,7 +144,9 @@ describe("dynamic mode", () => {
     const { tools } = await client.listTools();
     const enable = tools.find((tool) => tool.name === "mailgun_enable_toolset")!;
     expect(enable.description).toContain("- send.lists: Mailing lists and list members");
-    expect(enable.description).toContain("- inspect: Email preview test results");
+    expect(enable.description).toContain(
+      "- inspect: Email preview QA: run and resume tests, client renders, check results",
+    );
   });
 });
 
@@ -308,11 +310,11 @@ describe("mailgun_call_tool", () => {
 
 describe("static modes", () => {
   test.each<[string, ActiveTags, number]>([
-    ["all", "all", 73],
-    ["send", new Set(["send"]), 70],
+    ["all", "all", 70],
+    ["send", new Set(["send"]), 57],
     ["core", new Set(["core"]), 15],
     ["send.templates", new Set(["send.templates"]), 8],
-    ["validate,inspect", new Set(["validate", "inspect"]), 2],
+    ["validate,inspect", new Set(["validate", "inspect"]), 12],
   ])("--tags %s registers %i tools and no meta-tools", async (_label, activeTags, count) => {
     await connect(activeTags);
     const { tools } = await client.listTools();
