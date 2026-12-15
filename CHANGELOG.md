@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2.5.0
 ### Added
 - **HTTP entrypoint.** `dist/http.js` (`npm run start:http`) serves every tool over stateless
   Streamable HTTP at `POST /mcp`. Each request must send `Authorization: Bearer <apiKey>`;
