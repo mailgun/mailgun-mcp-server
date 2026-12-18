@@ -14,7 +14,7 @@ Connect MCP-compatible clients (Claude Desktop, Claude Code, Cursor, and others)
 
 ## Prerequisites
 
-- Node.js 20.12 or newer.
+- Node.js 20.20.2 or newer.
 - A Mailgun account and API key.
 - An MCP-compatible client.
 
