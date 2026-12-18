@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+### Added
+- **Claude Desktop extension.** `npm run build:mcpb` builds `build/mailgun-<version>.mcpb` and
+  `build/mailgun.mcpb` from `mcpb/manifest.json` with the official `mcpb` CLI. The API key is a
+  sensitive setting that Claude Desktop keeps in the OS secure store; region and tags are optional
+  settings. The release workflow attaches both files to each GitHub release, so
+  `releases/latest/download/mailgun.mcpb` serves the latest. npm publishing is unchanged.
+
 ## 2.5.0
 ### Added
 - **HTTP entrypoint.** `dist/http.js` (`npm run start:http`) serves every tool over stateless

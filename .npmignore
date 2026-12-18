@@ -22,3 +22,9 @@ eslint.config.js
 
 # NOTE: skills/ intentionally ships in the tarball (Agent Skill:
 # mailgun-inspect-preflight). test/package-contents.test.ts guards this.
+
+# Claude Desktop extension sources and build output (released as GitHub release assets)
+mcpb/
+build/
+*.mcpb
+scripts/build-mcpb.mjs
