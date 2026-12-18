@@ -89,7 +89,9 @@ This server is not read-only. No tool deletes anything, but the tools below send
 
 These tools carry `readOnlyHint: false`, so MCP clients can ask you to approve them. `validate_email` doesn't change your account, but each call is a Mailgun Validate request, so check your plan's validation limits.
 
-To limit what the server can do, load only the products or toolsets you need with [`--tags`](#tag-filtering), and use an API key scoped to the operations you need (see [Security considerations](#security-considerations)).
+**Preview quota.** Each test that `run_email_preview_qa` creates uses one preview for every email client it renders. If you leave out `clients`, it renders Mailgun's default client set, which can use many previews in one call. For allowances and what happens when they run out, see [Understanding usage in Mailgun Inspect](https://help.mailgun.com/hc/en-us/articles/50092217084699-Understanding-Usage-in-Mailgun-Inspect).
+
+To limit what the server can do, load only the products or toolsets you need with [`--tags`](#tag-filtering), and use an API key that only has the access the task needs (see [API key permissions](#api-key-permissions)).
 
 ## How it works
 
@@ -144,7 +146,7 @@ Open **Settings → Developer → Edit Config**, or edit the file directly:
 Restart Claude Desktop after you save the file.
 
 - Put the key in the `env` block. Claude Desktop passes only a limited set of environment variables to local servers, and when it's launched from the Dock or Start menu it doesn't read your shell profile, so a key exported in `~/.zshrc` or similar never reaches the server.
-- The key sits in plain text in a local file. Use an API key scoped to what's needed, and don't commit or share the file.
+- The key sits in plain text in a local file. Use an API key [scoped to what's needed](#api-key-permissions), and don't commit or share the file.
 
 ### Grok Build (formerly Cursor)
 
@@ -623,7 +625,9 @@ The server runs locally on your machine. All communication with the Mailgun API 
 
 ### API key permissions
 
-Use a dedicated Mailgun API key with permissions scoped to only the operations you need. The server does not expose any delete operations, which limits the blast radius of unintended actions, but it does send email, create and update account resources, and create preview tests that consume preview quota. See [Tools that change your account](#tools-that-change-your-account) for the full list, and scope keys accordingly.
+Use a dedicated Mailgun API key that only has the access the task needs. The server does not expose any delete operations, which limits the blast radius of unintended actions, but it does send email, create and update account resources, and create preview tests that consume preview quota. See [Tools that change your account](#tools-that-change-your-account) for the full list.
+
+Mailgun API keys can have a role (Admin, Developer, Support or Analyst), and domain sending keys can only send email. See [API key roles](https://documentation.mailgun.com/docs/mailgun/user-manual/api-key-mgmt/rbac-mgmt) for what each role can do. If the AI only needs to send email, use a domain sending key with `--tags send.messages`.
 
 ### Rate limiting
 
