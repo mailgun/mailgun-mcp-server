@@ -38,3 +38,24 @@ jobs:
 
       - run: npm ci
       - run: npm run lint
+
+  mcpb:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Use Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build:mcpb
+
+      - name: Upload Claude Desktop extension
+        uses: actions/upload-artifact@v4
+        with:
+          name: mailgun-mcpb
+          path: build/mailgun.mcpb
+          if-no-files-found: error

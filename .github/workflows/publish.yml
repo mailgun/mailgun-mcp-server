@@ -53,3 +53,41 @@ jobs:
 
       - name: Publish package
         run: npm publish --access public --provenance --registry=https://registry.npmjs.org/
+
+  # Attaches the Claude Desktop extension to the release under a versioned and a
+  # version-free name, so releases/latest/download/mailgun.mcpb serves the latest.
+  mcpb:
+    if: github.repository == 'mailgun/mailgun-mcp-server'
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Check out the release tag
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name }}
+          persist-credentials: false
+
+      - name: Use Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build and check the extension
+        run: npm run build:mcpb
+
+      - name: Attach the extension to the release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version="${RELEASE_TAG#v}"
+          gh release upload "$RELEASE_TAG" "build/mailgun-${version}.mcpb" build/mailgun.mcpb \
+            --clobber --repo "$GITHUB_REPOSITORY"

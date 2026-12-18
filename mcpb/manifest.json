@@ -1,0 +1,348 @@
+{
+  "manifest_version": "0.3",
+  "name": "mailgun",
+  "display_name": "Mailgun",
+  "version": "2.5.0",
+  "description": "Send email, check deliverability, and manage domains, templates, webhooks and mailing lists in your Mailgun account.",
+  "long_description": "Runs the Mailgun MCP server (`@mailgun/mcp-server`) locally and connects it to your Mailgun account with your API key. Claude Desktop stores the key in your operating system's secure storage.\n\nTools by Mailgun product:\n\n- **Send**: send email; retrieve and resend stored messages; domains, DNS verification and tracking settings; webhooks; inbound routes; mailing lists; templates; analytics, logs and bounce classification; message tags; suppressions; IPs, IP pools and sending limits.\n- **Validate**: validate an email address.\n- **Optimize**: read inbox placement test results.\n- **Inspect**: run and resume Email Preview QA tests on rendered HTML.\n\nThis extension is not read-only. It can send email, create and update templates, webhooks, mailing lists and routes, change tracking settings, trigger DNS verification, and create preview tests that use preview quota. It has no delete tools. Use an API key scoped to what you need, and use the Tags setting to load only the products you need.",
+  "author": {
+    "name": "Mailgun",
+    "email": "developers@mailgun.com",
+    "url": "https://github.com/mailgun"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mailgun/mailgun-mcp-server"
+  },
+  "homepage": "https://www.mailgun.com/",
+  "documentation": "https://github.com/mailgun/mailgun-mcp-server#readme",
+  "support": "https://github.com/mailgun/mailgun-mcp-server/issues",
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "dist/mailgun-mcp.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/dist/mailgun-mcp.js"],
+      "env": {
+        "MAILGUN_API_KEY": "${user_config.api_key}",
+        "MAILGUN_API_REGION": "${user_config.region}",
+        "MAILGUN_MCP_TAGS": "${user_config.tags}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "post-v3-domain-messages",
+      "description": "Send an email"
+    },
+    {
+      "name": "get-v3-domains-domain-messages-storage_key",
+      "description": "Retrieve a stored email"
+    },
+    {
+      "name": "post-v3-domains-domain-messages-storage_key",
+      "description": "Resend an email"
+    },
+    {
+      "name": "get-v4-domains",
+      "description": "Get domains"
+    },
+    {
+      "name": "get-v4-domains-name",
+      "description": "Get domain details"
+    },
+    {
+      "name": "put-v4-domains-name-verify",
+      "description": "Re-check a domain's DNS records"
+    },
+    {
+      "name": "get-v3-domains-name-sending_queues",
+      "description": "Get messages queue status"
+    },
+    {
+      "name": "get-v3-domains-name-tracking",
+      "description": "Get tracking settings"
+    },
+    {
+      "name": "put-v3-domains-name-tracking-click",
+      "description": "Update click tracking settings"
+    },
+    {
+      "name": "put-v3-domains-name-tracking-open",
+      "description": "Update open tracking settings"
+    },
+    {
+      "name": "put-v3-domains-name-tracking-unsubscribe",
+      "description": "Update unsubscribe tracking settings"
+    },
+    {
+      "name": "get-v3-domains-domain-webhooks",
+      "description": "Get domain webhooks"
+    },
+    {
+      "name": "post-v3-domains-domain-webhooks",
+      "description": "Create a domain webhook"
+    },
+    {
+      "name": "get-v3-domains-domain-webhooks-webhook",
+      "description": "Get a domain webhook by type"
+    },
+    {
+      "name": "put-v3-domains-domain-webhooks-webhook",
+      "description": "Update domain webhook"
+    },
+    {
+      "name": "get-v5-accounts-subaccounts-ip_pools-all",
+      "description": "List dedicated IP pools delegated to subaccounts"
+    },
+    {
+      "name": "get-v3-ips",
+      "description": "List account IPs"
+    },
+    {
+      "name": "get-v3-ips-ip",
+      "description": "Get details about account IP"
+    },
+    {
+      "name": "get-v3-ips-ip-domains",
+      "description": "Get all domains of an account where a specific IP is assigned"
+    },
+    {
+      "name": "get-v3-ip_pools",
+      "description": "List dedicated IP pools of the account"
+    },
+    {
+      "name": "get-v3-ip_pools-pool_id",
+      "description": "Get dedicated IP pool details"
+    },
+    {
+      "name": "get-v3-ip_pools-pool_id-domains",
+      "description": "Get domains linked to a dedicated IP pool"
+    },
+    {
+      "name": "get-v5-accounts-limit-custom-monthly",
+      "description": "Get current custom sending limit"
+    },
+    {
+      "name": "post-v1-analytics-tags",
+      "description": "List account tags or search for a tag"
+    },
+    {
+      "name": "get-v1-analytics-tags-limits",
+      "description": "Get account tag limit information"
+    },
+    {
+      "name": "post-v1-analytics-metrics",
+      "description": "Query account metrics"
+    },
+    {
+      "name": "post-v1-analytics-usage-metrics",
+      "description": "Query account usage metrics"
+    },
+    {
+      "name": "post-v1-analytics-logs",
+      "description": "Query event logs"
+    },
+    {
+      "name": "post-v2-bounce-classification-metrics",
+      "description": "Query bounce classification metrics"
+    },
+    {
+      "name": "get-v3-domain-bounces-address",
+      "description": "Lookup bounce record"
+    },
+    {
+      "name": "get-v3-domain-bounces",
+      "description": "List all bounces"
+    },
+    {
+      "name": "get-v3-domain-unsubscribes-address",
+      "description": "Lookup unsubscribe record"
+    },
+    {
+      "name": "get-v3-domain-unsubscribes",
+      "description": "List all unsubscribes"
+    },
+    {
+      "name": "get-v3-domain-complaints-address",
+      "description": "Lookup complaint record"
+    },
+    {
+      "name": "get-v3-domain-complaints",
+      "description": "List all complaints"
+    },
+    {
+      "name": "get-v3-domain-whitelists-value",
+      "description": "Lookup allowlist record"
+    },
+    {
+      "name": "get-v3-domain-whitelists",
+      "description": "List allowlist records for domain"
+    },
+    {
+      "name": "get-v3-routes",
+      "description": "Get all routes"
+    },
+    {
+      "name": "get-v3-routes-id",
+      "description": "Get a route"
+    },
+    {
+      "name": "put-v3-routes-id",
+      "description": "Update a route"
+    },
+    {
+      "name": "get-v3-lists",
+      "description": "Get mailing lists"
+    },
+    {
+      "name": "post-v3-lists",
+      "description": "Create a mailing list"
+    },
+    {
+      "name": "get-v3-lists-list_address",
+      "description": "Get a mailing list by address"
+    },
+    {
+      "name": "put-v3-lists-list_address",
+      "description": "Update a mailing list"
+    },
+    {
+      "name": "get-v3-lists-list_address-members",
+      "description": "Get mailing list members"
+    },
+    {
+      "name": "post-v3-lists-list_address-members",
+      "description": "Add a mailing list member"
+    },
+    {
+      "name": "get-v3-lists-list_address-members-member_address",
+      "description": "Get a mailing list member"
+    },
+    {
+      "name": "put-v3-lists-list_address-members-member_address",
+      "description": "Update a mailing list member"
+    },
+    {
+      "name": "get-v3-domain-templates",
+      "description": "Get templates"
+    },
+    {
+      "name": "post-v3-domain-templates",
+      "description": "Create a template"
+    },
+    {
+      "name": "get-v3-domain-templates-template",
+      "description": "Get a template"
+    },
+    {
+      "name": "put-v3-domain-templates-template",
+      "description": "Update a template"
+    },
+    {
+      "name": "get-v3-domain-templates-template-versions",
+      "description": "Get all template versions"
+    },
+    {
+      "name": "post-v3-domain-templates-template-versions",
+      "description": "Create a template version"
+    },
+    {
+      "name": "get-v3-domain-templates-template-versions-version",
+      "description": "Get a template version"
+    },
+    {
+      "name": "put-v3-domain-templates-template-versions-version",
+      "description": "Update a template version"
+    },
+    {
+      "name": "validate_email",
+      "description": "Validate an email address"
+    },
+    {
+      "name": "get_inbox_placement_result",
+      "description": "Get inbox placement test results"
+    },
+    {
+      "name": "get_preview_result",
+      "description": "Get email preview test results (V1)"
+    },
+    {
+      "name": "list_preview_tests",
+      "description": "List or search email preview tests"
+    },
+    {
+      "name": "get_preview_test_status",
+      "description": "Get email preview test status"
+    },
+    {
+      "name": "get_preview_client_result",
+      "description": "Get an email preview result for one client"
+    },
+    {
+      "name": "list_preview_clients",
+      "description": "List email preview clients"
+    },
+    {
+      "name": "get_link_validation_result",
+      "description": "Get link validation results"
+    },
+    {
+      "name": "get_image_validation_result",
+      "description": "Get image validation results"
+    },
+    {
+      "name": "get_accessibility_result",
+      "description": "Get accessibility check results"
+    },
+    {
+      "name": "get_code_analysis_result",
+      "description": "Get code analysis results"
+    },
+    {
+      "name": "get_metrics_summary",
+      "description": "Summarize key sending metrics for a domain and time window"
+    },
+    {
+      "name": "get_email_preview_qa",
+      "description": "Resume and summarize an email preview QA test"
+    },
+    {
+      "name": "run_email_preview_qa",
+      "description": "Create an email preview QA test from HTML (uses preview quota)"
+    }
+  ],
+  "keywords": ["mailgun", "email", "deliverability", "dns", "suppression", "templates", "mcp"],
+  "license": "Apache-2.0",
+  "privacy_policies": ["https://www.mailgun.com/legal/privacy-policy/"],
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": {
+      "node": ">=20.20.2"
+    }
+  },
+  "user_config": {
+    "api_key": {
+      "type": "string",
+      "title": "Mailgun API key",
+      "description": "A Mailgun API key from https://app.mailgun.com/settings/api_security. Use a key scoped to what you need.",
+      "sensitive": true,
+      "required": true
+    },
+    "region": {
+      "type": "string",
+      "title": "Region",
+      "description": "Your Mailgun account's region: us or eu.",
+      "default": "us",
+      "required": false
+    },
+    "tags": {
+      "type": "string",
+      "title": "Tags",
+      "description": "Tools to load: all (default), dynamic, or a comma-separated list of products or toolsets such as send,validate or core,send.templates. Same values as MAILGUN_MCP_TAGS.",
+      "default": "all",
+      "required": false
+    }
+  }
+}

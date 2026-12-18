@@ -60,9 +60,20 @@ claude mcp add mailgun -e MAILGUN_API_KEY=YOUR-mailgun-api-key -- npx -y @mailgu
 
 Then run `/mcp` in Claude Code to confirm the **mailgun** server is connected.
 
+### Claude Desktop extension
+
+The Claude Desktop extension is the recommended way to use this server in Claude Desktop. You don't edit a config file or install Node.js, and Claude Desktop keeps your API key in your operating system's secure storage (Keychain on macOS, Credential Manager on Windows).
+
+1. Download [`mailgun.mcpb`](https://github.com/mailgun/mailgun-mcp-server/releases/latest/download/mailgun.mcpb) from the latest release.
+2. Double-click the file, or drag it into the Claude Desktop window. You can also open **Settings → Extensions → Advanced settings → Install Extension…** and choose the file.
+3. Select **Install**, then enter your Mailgun API key. Optionally set **Region** (`us` or `eu`, default `us`) and **Tags** (same values as [`MAILGUN_MCP_TAGS`](#tag-filtering), default `all`).
+4. Make sure the extension is enabled, then start a new chat. The Mailgun tools appear in the chat's tools menu.
+
+To change the key, region or tags later, open **Settings → Extensions**, select **Mailgun**, and edit its settings. To update, download and install the new `mailgun.mcpb`: extensions installed from a file don't update automatically. On Team and Enterprise plans, an admin allowlist can block extensions installed from a file.
+
 ### Claude Desktop
 
-Open **Settings → Developer → Edit Config**, or edit the file directly:
+The [Claude Desktop extension](#claude-desktop-extension) is the recommended path. To configure the server by hand instead, open **Settings → Developer → Edit Config**, or edit the file directly:
 
 - macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`
 - Windows: `%APPDATA%/Claude/claude_desktop_config.json`
